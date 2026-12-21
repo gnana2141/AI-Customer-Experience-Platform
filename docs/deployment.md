@@ -61,7 +61,13 @@ The database is not published to the host. The frontend binds only to host loopb
 
 After first deployment, run the full workflow against PostgreSQL and verify retries/concurrent decisions before relying on it. CI includes the same backend suite against PostgreSQL, but a configured CI job is not evidence of a successful run.
 
-## Hosting compatibility (not deployed)
+## Vercel deployment
+
+Create two projects from this repository. For the API, use the repository root and the FastAPI preset. The root `app.py` exports the application and `requirements.txt` supplies Python dependencies. Set `DATABASE_URL` to a PostgreSQL connection string. For Supabase, use the shared transaction pooler on port 6543 with SSL. Run migrations and seed synthetic data separately before serving requests.
+
+Set `SOLVEMELD_SECURE_COOKIES=true` and `SOLVEMELD_ALLOWED_ORIGINS` to the exact frontend HTTPS origin on the API project. Enable `SOLVEMELD_DEMO_MODE=true` only for a synthetic demo. For the Next.js project, set the root directory to `frontend` and `BACKEND_URL` to the API HTTPS URL before building. Check `/api/health` through the frontend after deployment. Keep database and account credentials private.
+
+### Other hosting options
 
 The frontend is a standard Next.js application with a server-side backend rewrite. Vercel supports Next.js projects; select `frontend/` as the project root and set its build-time `BACKEND_URL` to the HTTPS API endpoint. Set the secure-cookie flag on both components and restrict backend allowed origins to the actual frontend URL. A rebuild is required if the rewrite target changes. See [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs).
 
