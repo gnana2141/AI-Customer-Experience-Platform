@@ -1,0 +1,4 @@
+[
+  {"id":"shipping-policy","title":"Order tracking & delivery","intent":"order_status","version":1,"approved":true,"content":"Order tracking updates appear after the carrier scans your package. If delivery is delayed by more than two business days, our support team can investigate."},
+  {"id":"refund-policy","title":"Returns & refund review","intent":"refund","version":1,"approved":true,"content":"Refund requests require a supervisor to verify the order and approve the return. Eligible returns are reviewed within 30 days of delivery. Approval is not guaranteed."}
+]
