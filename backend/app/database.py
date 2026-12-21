@@ -1,6 +1,7 @@
 import os
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import NullPool
 
 
 def make_engine(url: str):
@@ -18,8 +19,9 @@ def make_engine(url: str):
         url,
         connect_args={"check_same_thread": False, "timeout": 20}
         if url.startswith("sqlite")
-        else {},
+        else {"prepare_threshold": None, "connect_timeout": 8},
         pool_pre_ping=True,
+        **({"poolclass": NullPool} if url.startswith("postgresql") else {}),
     )
     if url.startswith("sqlite"):
 

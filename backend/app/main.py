@@ -190,7 +190,10 @@ def set_session(response: Response, db: Session, user: User):
 
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)):
-    db.execute(text("SELECT 1"))
+    try:
+        db.execute(text("SELECT 1"))
+    except Exception:
+        return JSONResponse({"status": "unavailable"}, status_code=503)
     return {"status": "ok", "mode": "deterministic demo", "product": "SolveMeld"}
 
 

@@ -18,3 +18,4 @@ test-results/
 *.pem
 .e2e-credentials.json
 .next-e2e/
+.hosted-demo-credentials.json
